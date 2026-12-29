@@ -77,6 +77,7 @@ Stop if the hashes differ or macOS says the app is damaged or will harm your com
 | --- | --- | --- |
 | [@libook](https://github.com/libook) | [CatCursor-Windows](https://github.com/libook/CatCursor-Windows) | Windows 10 version 2004 or later and Windows 11 (x64). Six animated skins, adaptive pointer shapes, two-finger scrolling to roll, and automatic sleep. |
 | [@ICLiuLi](https://github.com/ICLiuLi) | [Meowse · CatCursor](https://github.com/ICLiuLi/CatCursor4Win) | Windows 10 version 2004 or later and Windows 11 (x64). Standard mode runs at up to 60 FPS and slows down at rest. High-performance mode supports up to 120 FPS. The base edition includes black and orange cats. The full edition adds three breeds with distinct resting animations. |
+| [@snowmanwa](https://github.com/snowmanwa) | [CatCursor-Windows-rust](https://github.com/snowmanwa/CatCursor-Windows-rust) | Rust reimplementation based on the Windows C++ version, for Windows 10/11 x64. 12 animals rendered in real time and verified pixel-identical against the C++ renderer, Win11-style settings window with light/dark themes and animal card previews, fullscreen quiet mode, FPS cap and update reminders. MIT licensed; see the repo README for build steps. |
 
 This repository maintains and distributes the macOS app. Windows developers are welcome to [submit a README pull request](https://github.com/SpaceX-Vision/CatCursor/edit/main/README.md) to share their own projects.
 
