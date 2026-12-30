@@ -1,175 +1,29 @@
-**简体中文** · [English](README.en.md)
+# CatCursor · 猫猫光标 Windows Rust 版
 
-**素材来源**　[@bitan_builds](https://x.com/bitan_builds)
+简体中文 · [English](README.en.md)
 
-<p align="center"><img src="Assets/AppIcon.png" width="136" alt="黑猫伸爪推着一团金色毛线"></p>
-<h1 align="center">猫猫光标</h1>
+> **本仓库为项目入口。Windows Rust 版源码、更新、问题反馈与正式发布均在 [CatCursor-Windows-rust](https://github.com/snowmanwa/CatCursor-Windows-rust) 统一维护。**
 
-> **隐私声明**
->
-> 猫猫光标是一款本地光标动画工具，不提供远程控制功能，也不会让他人通过它访问你的电脑。应用在本机处理鼠标位置、点击和滚动信息，用来显示动画和标记点击位置。macOS 版还会读取默认输出设备的音量和静音状态以触发互动，无需麦克风权限，不录音。应用不会将鼠标轨迹保存到磁盘或上传。启动时和运行期间每小时会向 GitHub 查询一次最新正式版，不发送鼠标事件、音量或偏好设置。
+[![CatCursor Rust v0.8.1](https://img.shields.io/badge/Windows%20Rust-v0.8.1-2176ae)](https://github.com/snowmanwa/CatCursor-Windows-rust/releases/tag/v0.8.1)
+[![MIT](https://img.shields.io/badge/License-MIT-green)](https://github.com/snowmanwa/CatCursor-Windows-rust/blob/main/LICENSE)
 
-<p align="center">一只住在 macOS 菜单栏、追着鼠标跑的小猫。</p>
-<p align="center"><a href="https://github.com/SpaceX-Vision/CatCursor/releases/latest">下载最新版</a> · <a href="#从源码构建">从源码构建</a> · <a href="LICENSE">MIT 许可</a></p>
+<p align="center"><a href="https://github.com/snowmanwa/CatCursor-Windows-rust"><img src="https://raw.githubusercontent.com/snowmanwa/CatCursor-Windows-rust/main/docs/v08-15-native-pets.png" alt="15 款真实原生渲染动物"></a></p>
 
-移动鼠标，小猫会追着红点走，离得远了就跑起来。停一会儿，它会坐下、趴下，最后睡着。**红点中心就是点击位置**，不用等小猫追上来。
+## v0.8.1 正式版
 
-## 目录
+- [Windows x64 独立 EXE](https://github.com/snowmanwa/CatCursor-Windows-rust/releases/download/v0.8.1/CatCursor-Rust-v0.8.1-Windows-x64.exe)
+- [Windows x64 便携 ZIP](https://github.com/snowmanwa/CatCursor-Windows-rust/releases/download/v0.8.1/CatCursor-Rust-v0.8.1-Windows-x64.zip)
+- [更新说明与 SHA-256 校验](https://github.com/snowmanwa/CatCursor-Windows-rust/releases/tag/v0.8.1)
+- [进入 Rust 项目主页 / 源码](https://github.com/snowmanwa/CatCursor-Windows-rust) · [反馈问题](https://github.com/snowmanwa/CatCursor-Windows-rust/issues)
 
-- [关注我的抖音](#关注我的抖音)
-- [小黑盒讨论帖](#小黑盒讨论帖)
-- [下载和安装](#下载和安装)
-  - [首次打开提示「Apple 无法验证“猫猫光标”」](#首次打开提示apple-无法验证猫猫光标)
-  - [安装与设置](#安装与设置)
-- [Windows 项目推荐](#windows-项目推荐)
-- [与 UU 远程等软件的兼容性](#与-uu-远程等软件的兼容性)
-- [和小猫互动](#和小猫互动)
-- [工作方式与隐私](#工作方式与隐私)
-- [从源码构建](#从源码构建)
-- [更新日志](#更新日志)
+纯 Rust + Win32 + Direct2D 实时渲染，15 款动物；多线程烘焙、低内存缓存、Win11 风格设置、明暗主题与毛玻璃。v0.8.1 动物、大小、透明度和指针模式即时切换，无需点应用；未缓存尺寸稳定 200ms 后才开启后台烘焙。
 
-## 关注我的抖音
+维护者已实机试用，切换正常，未发现明显 Bug。完整长期、DPI 和性能实机验收尚未覆盖；程序仅手动下载，不推送自动更新。如出现异常可回退 [v0.8.0](https://github.com/snowmanwa/CatCursor-Windows-rust/releases/tag/v0.8.0)，保留原设置与缓存。
 
-<a href="Assets/douyin.jpg"><img src="Assets/douyin.jpg" width="180" alt="抖音二维码，扫码关注 @F-16C Viper"></a>
+![实际亮色设置截图](https://raw.githubusercontent.com/snowmanwa/CatCursor-Windows-rust/main/docs/v08-settings-light.png)
 
-用抖音扫码关注 **@F-16C Viper**，也可以直接搜索抖音号 `Space_Shuttle`。
+## 原项目与致谢
 
-## 小黑盒讨论帖
+此处原先是 [SpaceX-Vision/CatCursor](https://github.com/SpaceX-Vision/CatCursor) 的 macOS fork。[原 macOS 源码与 README 归档](https://github.com/snowmanwa/CatCursor/tree/archive/macos-fork-20261230) 保留完整历史，未删除源文件；macOS 用户请前往原项目，Windows 用户请前往上述独立 Rust 项目。
 
-**[欢迎大家来小黑盒讨论帖交流使用心得 →](https://api.xiaoheihe.cn/v3/bbs/app/api/web/share?h_camp=link&h_src=YXBwX3NoYXJl&link_id=9e2c7311d09b&new_post_share_style_v2=1)**
-
-你更喜欢黑猫还是橘猫？来晒晒你的桌面，也欢迎留言告诉我，你还想看到小猫做什么动作。
-
-## 下载和安装
-
-支持 **Apple 芯片和 Intel 处理器的 Mac**，均需 **macOS 14 或更高版本**。打开屏幕左上角的苹果菜单，选择「关于本机」，按显示的芯片或处理器下载对应版本。
-
-| 「关于本机」显示 | 下载 |
-| --- | --- |
-| 芯片为 Apple M 系列 | [Apple 芯片版（arm64）](https://github.com/SpaceX-Vision/CatCursor/releases/latest/download/CatCursor-macOS-arm64.zip) |
-| 处理器为 Intel | [Intel 版（x86_64）](https://github.com/SpaceX-Vision/CatCursor/releases/latest/download/CatCursor-macOS-x86_64.zip) |
-
-### 首次打开提示「Apple 无法验证“猫猫光标”」
-
-当前版本使用临时签名，未经 Apple 公证。看到这个提示时，先点 **「完成」**，保留应用。
-
-1. 确认 ZIP 来自[本项目的 GitHub Releases](https://github.com/SpaceX-Vision/CatCursor/releases)。在「终端」输入 `shasum -a 256`，加一个空格，把下载的 **ZIP 文件** 拖入终端并按回车。将结果与对应版本、对应芯片的 SHA-256 逐字核对。
-2. **仅在信任来源且校验一致时**，打开苹果菜单 →「系统设置」→「隐私与安全」，向下滚动到「安全性」，找到「猫猫光标」旁的「打开」或「仍要打开」。
-3. 按提示验证身份并确认打开。按钮通常在尝试打开后约一小时内可用。如果没看到，请再次双击「应用程序」中的「猫猫光标」，再回到此处查看。
-
-如果校验值不符，或系统明确提示应用已损坏、会损害电脑，请勿继续打开。无需关闭系统安全保护。[Apple 官方说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
-
-### 安装与设置
-
-1. 如果已经安装旧版，请先从菜单栏退出猫猫光标。
-2. 解压后把「猫猫光标.app」拖到「应用程序」，双击打开。
-3. 界面默认使用简体中文。在菜单栏猫咪图标 →「设置…」→「语言 / Language」选择 English 即可切换，应用会记住选择。
-4. 点击菜单栏猫咪图标切换动物，或打开「设置…」选择大小。拖动选中文字时，如果毛线球挡住了文字，可调低「动物和毛线球不透明度」（10% 到 100%）。红点亮度不变。
-5. 默认使用「激光红点」。需要保留选字、缩放等系统指针形状时，可以选择「系统指针」或「系统指针和红点」。旧版勾选了「始终保留系统指针」的用户会沿用双指针显示。
-6. 默认动画上限为 120 帧，勾选「低占用模式」后上限为 60 帧。动物睡着后两种模式均降至 10 帧，移动鼠标立即恢复当前模式的帧率上限。
-7. 「登录时启动」默认关闭，开启时 macOS 可能提示你在系统设置中批准。应用没有 Dock 图标，隐藏菜单栏图标后，再次打开「猫猫光标.app」即可调出设置，恢复图标、暂停或退出。
-
-**更新提醒**　从 v1.4.0 起，应用启动时及之后每小时检查一次新版本。发现新版时，点击「前往 GitHub 下载」打开对应发布页，按上表下载适合这台 Mac 的压缩包，退出旧版后替换应用。点击「稍后提醒」会在一小时后再次检查。
-
-## Windows 项目推荐
-
-| 作者 | 仓库链接 | 特色 |
-| --- | --- | --- |
-| [@libook](https://github.com/libook) | [CatCursor-Windows](https://github.com/libook/CatCursor-Windows) | 支持 Windows 10（2004 及以上）和 Windows 11，均为 x64。提供六款动态皮肤，激光指针随操作切换形状，触摸板双指滚动可让猫咪翻滚，静止后自动休眠。 |
-| [@ICLiuLi](https://github.com/ICLiuLi) | [Meowse · 猫猫光标](https://github.com/ICLiuLi/CatCursor4Win) | 支持 Windows 10（2004 及以上）和 Windows 11（x64）。高性能模式最高 120 FPS。普通模式最高 60 FPS，会按猫咪的休息动作降低刷新频率。精简版有黑猫和橘猫，完整版另有银渐层、三花德文和蓝灰英长，各有专属休息动作。 |
-
-本仓库只维护和发布 macOS 版。欢迎开发者独立打造更好用的 Windows 动物光标，并通过[修改 README 的 PR](https://github.com/SpaceX-Vision/CatCursor/edit/main/README.md) 在这里分享自己的项目。
-
-**只收录完全开源的软件，不接受闭源或伪开源项目。** 请提供公开的源码仓库、明确的开源许可证和可复现的构建步骤。用户应能用公开的源码和必要资源自行构建完整应用。只提供安装包、只开放部分代码或依赖未公开核心组件的项目不予收录。
-
-请按上表格式添加作者和项目仓库链接，在「特色」中注明支持的系统版本和主要功能，并在 PR 中附上许可证及构建说明的链接。第三方项目由各自的开发者维护，问题反馈请前往对应仓库。
-
-## 与 UU 远程等软件的兼容性
-
-旧版猫猫光标会持续隐藏 macOS 系统指针。这种做法可能与远程桌面软件的指针同步发生冲突，导致你从另一台设备通过 UU 远程操作 Mac 时，**能点击，却无法移动光标**。
-
-从 v1.2.0 起，猫猫光标会在本机判断鼠标事件来自哪个应用，并检查 UU 远程是否显示了全屏控制窗口。检测到远程操作时，猫猫光标会停止隐藏系统箭头，猫咪和红点仍会跟随鼠标。这个判断不需要读取屏幕画面。
-
-仅在后台运行 UU 远程不会触发兼容模式。远程操作结束后，移动 Mac 的鼠标或使用触控板即可恢复自动隐藏。如果你使用的远程桌面软件未被识别，可在「设置」中选择「系统指针」或「系统指针和红点」。
-
-## 和小猫互动
-
-| 操作 | 效果 |
-| --- | --- |
-| 单击左键、右键或中键 | 小猫用对应的爪子拍一下 |
-| 按住左键拖动 | 红点暂时隐藏，小猫推起毛线球。松手后红点立即恢复，毛线球滚动淡出 |
-| 滚动或快速来回移动鼠标 | 看看小猫会做什么动作 |
-| 在 Mac 上小幅来回轻摇鼠标 | 动物开心地转圈。大幅快速晃动会触发另一种动作 |
-| 在 Mac 上调高或调低系统输出音量 | 动物做出不同动作并发声。关闭「动物音效」后仍播放动画。部分外接设备不支持系统调音 |
-| 悬停在菜单栏图标上 | 查看近期动画帧率和最长帧间隔 |
-
-需要精确选字或调整窗口时，在菜单中暂停并恢复系统指针。选择「恢复猫猫光标」即可继续。退出应用也会恢复系统指针。
-
-## 工作方式与隐私
-
-Swift、AppKit 和 Core Graphics 负责界面、指针位置与原生绘制。JavaScriptCore 在本机运行随应用打包的骨骼和动作脚本，启用加固运行时和 JIT 编译，不加载网页或远程脚本。窗口允许鼠标事件穿透，文件拖动、文字选择仍由下方应用处理。动画和音效均可离线使用。应用不会将鼠标轨迹写入磁盘或修改系统文件。检查更新时会向 GitHub 请求公开的版本信息，GitHub 会收到 IP 地址等常规网络请求信息。
-
-红点跟随鼠标事件更新，实际动画帧率随屏幕和系统负载变化。后台隐藏指针使用非公开系统接口，系统升级后可能回退到系统箭头或较低帧率。部分全屏应用可能短暂显示原指针。
-
-## 从源码构建
-
-安装 Xcode 或包含 Swift 的命令行工具，在项目根目录运行以下命令。
-
-```sh
-zsh build.sh
-```
-
-默认只在 `dist/` 中生成本机架构的 `CatCursor-macOS-<架构>.zip`，无需开发者证书。临时应用会在打包后清理，避免聚焦搜索出现重复结果。
-
-用 `CATCURSOR_ARCH` 指定目标架构即可交叉编译。以下命令分别生成 Intel 版和 Apple 芯片版，两个压缩包可以同时保留。
-
-```sh
-CATCURSOR_ARCH=x86_64 zsh build.sh
-CATCURSOR_ARCH=arm64 zsh build.sh
-```
-
-本地调试时可加 `--keep-app`，额外保留可直接运行的应用。先退出正在运行的猫猫光标，再分别测试指针恢复和模拟拖拽帧率。测试结束后应用会自动退出。调试完成后可将 `dist/猫猫光标.app` 移到废纸篓。
-
-```sh
-zsh build.sh --keep-app
-"dist/猫猫光标.app/Contents/MacOS/CatCursor" --self-test
-"dist/猫猫光标.app/Contents/MacOS/CatCursor" --benchmark-drag
-```
-
-## 更新日志
-
-### v1.4.3 · 修复双屏交界处的闪烁和重影
-
-- 修复鼠标在内置屏和外接屏交界处移动或停留时，副屏偶尔闪出第二只猫的问题。猫和毛线球使用同一套桌面坐标，每块屏幕只绘制落在自己范围内的部分。
-- 感谢 [@LoopRest](https://github.com/LoopRest) 提供复现视频并[确认外接屏放在上下左右四个方向均正常](https://github.com/SpaceX-Vision/CatCursor/issues/27#issuecomment-8179770242)。
-
-### v1.4.2 · 跨屏与往返跟随修复
-
-- 修复指针在两点间反复移动时动物停在中间的问题，轻摇转圈和快速摇晃时也会继续跟随指针。
-- 跨屏时不再重置动画，拖动毛线球跨屏时保留动作进度。感谢 [@LoopRest](https://github.com/LoopRest) 在 [#27](https://github.com/SpaceX-Vision/CatCursor/issues/27) 中反馈。
-
-### v1.4.1 · 拖动时减少文字遮挡
-
-- 毛线球跟随动物的不透明度，红点亮度不变。感谢 [#26](https://github.com/SpaceX-Vision/CatCursor/issues/26) 的反馈。
-
-### v1.4.0 · 中英文界面与更新提醒
-
-- 新增简体中文和英语切换，默认简体中文。切换立即生效，不影响动物、大小或指针设置。
-- 启动时和运行期间每小时检查 GitHub 正式版。可前往发布页下载，或在一小时后再次提醒。
-
-### v1.3.0 · macOS 原生绘制与八种动物
-
-- 修复控制中心「编辑控制」隐藏动画窗口时系统指针也可能消失的问题。检测到遮挡后恢复系统箭头，窗口重新可见时再按所选模式显示。感谢 [@2871422184](https://github.com/2871422184) 在 [#4](https://github.com/SpaceX-Vision/CatCursor/pull/4) 中报告问题并提供复现步骤。
-- 改用原生绘制，红点跟随鼠标事件。睡眠时降至 10 帧，移动后恢复当前模式的 120 或 60 帧上限。
-- 新增独立设置窗口、动物透明度、三种指针模式、可选登录启动与菜单栏图标隐藏，调整应用图标留白。感谢 [@SlimeNull](https://github.com/SlimeNull) 在 [#12](https://github.com/SpaceX-Vision/CatCursor/pull/12) 中提出优化和设置建议。
-- 新增棕色小狗、巴哥犬、腊肠犬、金毛、金丝熊和灰兔，支持音量互动、轻摇转圈与独立音效开关。
-
-### v1.2.0 · 远程桌面兼容性与低占用模式
-
-- 修复旧版隐藏系统指针时与 UU 远程的冲突。远程操作期间保留系统箭头、猫咪和激光红点，已验证移动、单击和拖拽。
-- 新增「始终保留系统指针」，供无法自动识别的远程工具使用。
-- 新增「低占用模式（60 帧）」，减少动画绘制和指针采样，合并重复拖动事件。暂停时停止刷新。
-
-### v1.0.0 · macOS 首发
-
-- 支持黑猫和橘猫、三档大小、红点定位、拖动毛线球和菜单栏暂停。
+感谢原作者 [SpaceX-Vision](https://github.com/SpaceX-Vision/CatCursor)、素材作者 [@bitan_builds](https://x.com/bitan_builds)、Windows 上游 [libook/CatCursor-Windows](https://github.com/libook/CatCursor-Windows)、[ICLiuLi/CatCursor4Win](https://github.com/ICLiuLi/CatCursor4Win) 及社区贡献者。Rust 项目是独立移植，并非上游官方版本；保留 MIT 许可和原作者署名。
